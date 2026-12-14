@@ -585,7 +585,6 @@ def _objective_func(
 
 
 @jax.jit
-@jax.enable_x64(True)
 def _run_optimization(
     vs: jax.Array,
     ws: jax.Array,
@@ -608,6 +607,7 @@ def _run_optimization(
     * The learned (v_offset, w_offset, theta) params in a JAX array.
     * The optimizer state.
   """
+  jax.config.update("jax_enable_x64", True)
   loss_and_grad_fn = jax.value_and_grad(
       functools.partial(
           _objective_func,
